@@ -450,19 +450,39 @@ function scaleIngredient(ingredient, multiplier) {
     
     // Convert fraction to decimal
     let quantity = 0;
-    const parts = quantityStr.trim().split(/\s+/);
     
-    for (const part of parts) {
-        if (part.includes('/')) {
-            const [num, den] = part.split('/').map(Number);
-            quantity += num / den;
-        } else if (part.includes('-')) {
-            // Handle ranges like "2-3" - use average
-            const [min, max] = part.split('-').map(Number);
-            quantity += (min + max) / 2;
-        } else {
-            quantity += parseFloat(part) || 0;
+    // Helper to parse individual number strings (integers, decimals, fractions)
+    const parseNum = (str) => {
+        str = str.trim();
+        if (!str) return 0;
+        if (str.includes('/')) {
+            const [n, d] = str.split('/').map(s => parseFloat(s));
+            if (isNaN(n) || isNaN(d) || d === 0) return 0;
+            return n / d;
         }
+        const val = parseFloat(str);
+        return isNaN(val) ? 0 : val;
+    };
+
+    // Helper to parse mixed numbers (e.g. "1 1/2")
+    const parseMixed = (str) => {
+        const parts = str.trim().split(/\s+/);
+        return parts.reduce((acc, part) => acc + parseNum(part), 0);
+    };
+
+    // Handle ranges (e.g. "1-2", "4 1/2-5")
+    const cleanQty = quantityStr.replace(/–/g, '-'); // Normalize en-dash
+    if (cleanQty.includes('-')) {
+        const [minStr, maxStr] = cleanQty.split('-');
+        const min = parseMixed(minStr);
+        const max = parseMixed(maxStr);
+        if (min > 0 && max > 0) {
+            quantity = (min + max) / 2;
+        } else {
+            quantity = min || max || 0;
+        }
+    } else {
+        quantity = parseMixed(cleanQty);
     }
     
     // Scale the quantity
@@ -701,6 +721,18 @@ function convertToMetric(quantity, unit, ingredientName = '') {
     const lowerUnit = unit.toLowerCase().trim();
     const lowerIngredient = ingredientName.toLowerCase();
     
+    // Helper to calculate grams based on density (g/cup)
+    const calcGrams = (density) => {
+        let grams = 0;
+        if (lowerUnit.includes('cup')) grams = qty * density;
+        else if (lowerUnit.includes('tablespoon') || lowerUnit.includes('tbsp')) grams = qty * (density / 16);
+        else if (lowerUnit.includes('teaspoon') || lowerUnit.includes('tsp')) grams = qty * (density / 48);
+        else return null; // Unknown unit for this path
+        
+        grams = Math.round(grams);
+        return grams >= 1000 ? `${(grams / 1000).toFixed(2)} kg` : `${grams} g`;
+    };
+
     // 1. Handle Weight Units (oz, lb) - Always Grams
     // Note: "fl oz" is handled in volume section
     if (lowerUnit === 'oz' || lowerUnit === 'ounce' || lowerUnit === 'ounces') {
@@ -712,7 +744,29 @@ function convertToMetric(quantity, unit, ingredientName = '') {
         return grams >= 1000 ? `${(grams / 1000).toFixed(2)} kg` : `${grams} g`;
     }
 
-    // 2. Identify Ingredient Type for Volume-to-Weight Conversion
+    // 2. Check Exact Ingredient Match from Database
+    if (typeof ingredientDensities !== 'undefined') {
+        // Direct match
+        if (ingredientDensities[lowerIngredient]) {
+            const result = calcGrams(ingredientDensities[lowerIngredient]);
+            if (result) return result;
+        }
+        
+        // Partial match: check if any known ingredient is part of the string
+        // We prioritize longer matches (e.g. "brown sugar" over "sugar")
+        // This is a bit expensive, so maybe we rely on the fallback for now?
+        // Or just check a few common ones if direct match fails.
+        // Let's try a simple lookup for common variations if direct match fails.
+        
+        // Remove "sifted", "packed", etc.
+        const cleanName = lowerIngredient.replace(/sifted|packed|chopped|diced|sliced|minced|melted/g, '').trim();
+        if (ingredientDensities[cleanName]) {
+            const result = calcGrams(ingredientDensities[cleanName]);
+            if (result) return result;
+        }
+    }
+
+    // 3. Fallback: Identify Ingredient Type for Volume-to-Weight Conversion
     
     // Special Case: Powdered Sugar is much lighter (~125g/cup)
     const isPowderedSugar = lowerIngredient.includes('powdered sugar') || 
@@ -745,25 +799,14 @@ function convertToMetric(quantity, unit, ingredientName = '') {
                          lowerIngredient.includes('bean') ||
                          lowerIngredient.includes('salt');
 
-    // Heavy Solids/Fats (~227g/cup): Butter, Margarine, Shortening, Lard
+    // Heavy Solids/Fats (~227g/cup): Butter, Margarine, Shortening, Lard, Oils
     const isHeavySolid = lowerIngredient.includes('butter') || 
                         lowerIngredient.includes('margarine') || 
                         lowerIngredient.includes('shortening') || 
-                        lowerIngredient.includes('lard');
-
-    // 3. Perform Conversion based on Type
-    
-    // Helper to calculate grams based on density (g/cup)
-    const calcGrams = (density) => {
-        let grams = 0;
-        if (lowerUnit.includes('cup')) grams = qty * density;
-        else if (lowerUnit.includes('tablespoon') || lowerUnit.includes('tbsp')) grams = qty * (density / 16);
-        else if (lowerUnit.includes('teaspoon') || lowerUnit.includes('tsp')) grams = qty * (density / 48);
-        else return null; // Unknown unit for this path
-        
-        grams = Math.round(grams);
-        return grams >= 1000 ? `${(grams / 1000).toFixed(2)} kg` : `${grams} g`;
-    };
+                        lowerIngredient.includes('lard') ||
+                        lowerIngredient.includes('coconut oil') ||
+                        lowerIngredient.includes('avocado oil') ||
+                        lowerIngredient.includes('olive oil');
 
     if (isLightSolid) return calcGrams(125);
     if (isMediumSolid) return calcGrams(200);
