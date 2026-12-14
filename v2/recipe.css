@@ -1,0 +1,15 @@
+/* Recipe page layout: one gold-framed panel like the current site's recipe
+   view. The kitchen version leads, with the 1995 page and the list of what
+   was restored set alongside it. */
+.recipe { max-width: 1180px; margin-top: clamp(1rem, 3vw, 2rem); margin-bottom: 3rem; background: var(--heritage-green-darker); border: 3px solid var(--heraldic-gold); border-radius: 16px; box-shadow: 0 10px 40px rgb(0 0 0 / 0.6); padding: clamp(1.25rem, 4vw, 2.75rem);
+  display: grid; grid-template-columns: minmax(0, 3fr) minmax(0, 2fr); gap: 2rem clamp(1.5rem, 3vw, 2.75rem); align-items: start;
+  grid-template-areas: "head head" "kitchen scan" "kitchen swaps" "original original"; }
+.r-head { grid-area: head; padding-bottom: 1.25rem; border-bottom: 2px solid var(--heraldic-gold); }
+.r-scan { grid-area: scan; }
+.r-kitchen { grid-area: kitchen; grid-row: 2 / span 2; display: grid; gap: 2rem; }
+.r-swaps { grid-area: swaps; }
+.r-original { grid-area: original; }
+@media (max-width: 900px) {
+  .recipe { grid-template-columns: minmax(0, 1fr); grid-template-areas: "head" "scan" "kitchen" "swaps" "original"; border-radius: 8px; }
+  .r-kitchen { grid-row: auto; }
+}
