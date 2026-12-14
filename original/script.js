@@ -168,7 +168,7 @@ function showRecipeDetail(recipe) {
 
     // Generate cookbook image filename using fuzzy matching
     const imageName = findBestImageMatch(recipe.name);
-    const imagePath = `MeeMaw Recipe Book Image File/${imageName}`;
+    const imagePath = `../MeeMaw Recipe Book Image File/${imageName}`;
     
     // Create inline action bar
     const actionBar = `
@@ -353,7 +353,7 @@ function closeRecipeModal() {
 function viewOriginalImage() {
     if (!window.currentRecipe) return;
     const imageName = findBestImageMatch(window.currentRecipe.name);
-    const imagePath = `MeeMaw Recipe Book Image File/${imageName}`;
+    const imagePath = `../MeeMaw Recipe Book Image File/${imageName}`;
     showCookbookImage(imagePath);
 }
 
@@ -880,7 +880,7 @@ function executePrint(includeImage) {
     let cookbookImageHTML = '';
     if (includeImage && window.currentRecipe) {
         const imageName = findBestImageMatch(window.currentRecipe.name);
-        const imagePath = `MeeMaw Recipe Book Image File/${imageName}`;
+        const imagePath = `../MeeMaw Recipe Book Image File/${imageName}`;
         cookbookImageHTML = `
             <div class="print-cookbook-image">
                 <h3 style="page-break-before: always;">Original Cookbook Page</h3>

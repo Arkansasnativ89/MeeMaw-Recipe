@@ -1,13 +1,13 @@
 // Builds the brand assets from the family crest (carle-crest.PNG, never modified):
-//   v2/img/logo.svg            vector crest, transparent background
-//   v2/img/favicon-32.png, apple-touch-icon.png
-//   v2/img/og.jpg              1200x630 image shown when a link is shared
+//   img/logo.svg            vector crest, transparent background
+//   img/favicon-32.png, apple-touch-icon.png
+//   img/og.jpg              1200x630 image shown when a link is shared
 //
 // The vector is traced, not redrawn: the crest is reduced to its flat colours,
 // then each colour is traced with potrace and stacked over a silhouette in the
 // outline colour, so any seam between two colours reads as part of the outline.
 //
-// Run: node v2/scripts/build-brand.mjs   (needs ImageMagick and potrace: brew install imagemagick potrace)
+// Run: node scripts/build-brand.mjs   (needs ImageMagick and potrace: brew install imagemagick potrace)
 
 import fs from 'node:fs';
 import os from 'node:os';
@@ -15,9 +15,9 @@ import path from 'node:path';
 import { execFileSync } from 'node:child_process';
 import { fileURLToPath } from 'node:url';
 
-const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '../..');
+const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const SRC = path.join(ROOT, 'carle-crest.PNG');
-const OUT = path.join(ROOT, 'v2/img');
+const OUT = path.join(ROOT, 'img');
 const TMP = fs.mkdtempSync(path.join(os.tmpdir(), 'crest-'));
 const magick = (...args) => execFileSync('magick', args, { stdio: ['ignore', 'pipe', 'inherit'] }).toString();
 
