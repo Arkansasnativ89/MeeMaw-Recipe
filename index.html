@@ -1,245 +1,73 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>MeeMaw's Recipe Book</title>
-    <meta name="description" content="A treasured collection of family recipes from Alma Finken Carle, compiled by Wilfred Carle in 1995.">
-    <link rel="icon" type="image/png" sizes="32x32" href="v2/img/favicon-32.png">
-    <link rel="apple-touch-icon" href="v2/img/apple-touch-icon.png">
-    <meta property="og:type" content="website">
-    <meta property="og:site_name" content="MeeMaw Carle's Recipe Book">
-    <meta property="og:title" content="MeeMaw Carle's Recipe Book">
-    <meta property="og:description" content="A treasured collection of family recipes from Alma Finken Carle, compiled by Wilfred Carle in 1995.">
-    <meta property="og:url" content="https://mee-maw-recipe.vercel.app/">
-    <meta property="og:image" content="https://mee-maw-recipe.vercel.app/v2/img/og.jpg">
-    <meta property="og:image:width" content="1200">
-    <meta property="og:image:height" content="630">
-    <meta property="og:image:alt" content="The Carle family crest beside the words MeeMaw Carle's Recipe Book">
-    <meta name="twitter:card" content="summary_large_image">
-    <link rel="stylesheet" href="styles.css">
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#063322">
+  <meta name="description" content="Family recipes from Alma Finken Carle. Every page typed in 1995 is preserved, with a kitchen version restored to real butter and whole eggs.">
+  <link rel="icon" type="image/png" sizes="32x32" href="img/favicon-32.png">
+  <link rel="apple-touch-icon" href="img/apple-touch-icon.png">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="MeeMaw Carle's Recipe Book">
+  <meta property="og:title" content="MeeMaw Carle's Recipe Book">
+  <meta property="og:description" content="Family recipes from Alma Finken Carle. Every page typed in 1995 is preserved, with a kitchen version restored to real butter and whole eggs.">
+  <meta property="og:url" content="https://mee-maw-recipe.vercel.app/">
+  <meta property="og:image" content="https://mee-maw-recipe.vercel.app/img/og.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="The Carle family crest beside the words MeeMaw Carle's Recipe Book">
+  <meta name="twitter:card" content="summary_large_image">
+  <title>MeeMaw Carle's Recipe Book</title>
+  <link rel="stylesheet" href="base.css">
+  <link rel="stylesheet" href="theme.css">
 </head>
-<body>
-    <header>
-        <div class="container header-content">
-            <button class="hamburger-menu" id="hamburgerBtn" aria-label="Menu">
-                <span></span>
-                <span></span>
-                <span></span>
-            </button>
-            <div class="header-main">
-                <h1>MeeMaw Carle's Recipe Book</h1>
-                <p class="subtitle">A treasured collection from Alma Finken Carle</p>
-            </div>
-        </div>
-    </header>
-
-    <!-- Mobile Navigation Menu -->
-    <nav class="mobile-nav" id="mobileNav">
-        <div class="mobile-nav-content">
-            <button class="mobile-nav-close" id="mobileNavClose" aria-label="Close menu">&times;</button>
-            <ul class="mobile-nav-links">
-                <li><a href="#kitchen-memo" data-section="kitchen-memo">Kitchen Memorandum</a></li>
-                <li><a href="#family-memories" data-section="family-memories">Family Memories</a></li>
-                <li><a href="#recipes" data-section="recipes">Recipes</a></li>
-            </ul>
-        </div>
+<body class="home">
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="site">
+    <a class="brand" href="index.html"><img src="img/logo.svg" alt="" width="28" height="36">MeeMaw Carle's Recipe Book</a>
+    <nav class="tabs" aria-label="Site">
+      <a href="index.html" aria-current="page">Home</a>
+      <a href="recipes.html">Recipes</a>
+      <a href="memories.html">Memories</a>
+      <a href="memorandum.html">Memorandum</a>
     </nav>
-
-    <main class="container" id="top">
-        <!-- Page Navigation -->
-        <div class="page-navigation">
-            <a href="#kitchen-memo" class="nav-btn">Kitchen Memorandum</a>
-            <a href="#family-memories" class="nav-btn">Family Memories</a>
-            <a href="#recipes" class="nav-btn primary">Jump to Recipes</a>
-        </div>
-        <!-- Welcome Section / Kitchen Memorandum -->
-        <section class="kitchen-memo" id="kitchen-memo">
-            <div class="memo-header">
-                <a href="MeeMaw Recipe Book Image File/Memorandum.png" target="_blank">
-                    <img src="MeeMaw Recipe Book Image File/Memorandum.png" alt="Kitchen Memorandum" class="memo-image">
-                </a>
-            </div>
-            <div class="memo-text">
-            </div>
+  </header>
+  <form class="site-search" role="search" action="recipes.html" method="get">
+    <label class="sr-only" for="q">Search recipes by title, ingredient or category</label>
+    <input id="q" name="q" type="search" placeholder="Title, ingredient, category" autocomplete="off" enterkeyhint="search">
+    <button type="submit">Search</button>
+  </form>
+  <div class="page-scroll" id="scroller">
+  <main id="main">
+    <section class="masthead">
+      <img class="masthead-crest" src="img/logo.svg" alt="Carle family crest" width="125" height="160">
+      <h1>MeeMaw Carle's Recipe Book</h1>
+      <p>A treasured collection from Alma Finken Carle</p>
+      <p class="masthead-actions"><a class="btn primary" href="recipes.html" id="all-recipes">Browse all recipes</a></p>
+    </section>
+    <div class="container">
+      <section aria-labelledby="cat-h">
+        <div class="category-header"><h2 id="cat-h">Recipes by category</h2></div>
+        <p class="finder-count" id="status" aria-live="polite">Opening the recipe book…</p>
+        <noscript><p class="finder-count">This recipe book needs JavaScript turned on to list recipes.</p></noscript>
+        <div class="cat-grid" id="cats"></div>
+      </section>
+      <div class="features">
+        <section class="panel feature" aria-labelledby="mem-h">
+          <h2 id="mem-h">Family Memories</h2>
+          <div class="teaser" id="teaser"></div>
+          <p><a class="btn" href="memories.html" id="all-photos">See the family photos</a></p>
         </section>
-
-        <!-- Family Memories Section -->
-        <section class="family-memories" id="family-memories">
-            <h2>Family Memories</h2>
-            <p class="memories-intro">Cherished moments from the Carle family kitchen, where recipes became traditions and traditions became memories.</p>
-            <div class="gallery-container">
-                <div class="memory-card">
-                    <img src="assets/0210000-R1-107-108.JPG" alt="Family memory" class="memory-image">
-                    <div class="memory-caption">
-                        <p>Treasured family moments</p>
-                    </div>
-                </div>
-                <div class="memory-card">
-                    <img src="assets/0210000-R1-42-43.JPG" alt="Family memory" class="memory-image">
-                    <div class="memory-caption">
-                        <p>Baking together through generations</p>
-                    </div>
-                </div>
-                <div class="memory-card">
-                    <img src="assets/20210523_092139.jpg" alt="Family memory" class="memory-image">
-                    <div class="memory-caption">
-                        <p>Kitchen traditions</p>
-                    </div>
-                </div>
-                <div class="memory-card">
-                    <img src="assets/20210523_093538~2.jpg" alt="Family memory" class="memory-image">
-                    <div class="memory-caption">
-                        <p>Creating memories one recipe at a time</p>
-                    </div>
-                </div>
-                <div class="memory-card">
-                    <img src="assets/2024-02-21 (1).jpg" alt="Family memory" class="memory-image">
-                    <div class="memory-caption">
-                        <p>Family gatherings</p>
-                    </div>
-                </div>
-                <div class="memory-card">
-                    <img src="assets/2024-02-21 (2).jpg" alt="Family memory" class="memory-image">
-                    <div class="memory-caption">
-                        <p>Sharing the love of cooking</p>
-                    </div>
-                </div>
-                <div class="memory-card">
-                    <img src="assets/2024-02-21 (3).jpg" alt="Family memory" class="memory-image">
-                    <div class="memory-caption">
-                        <p>Passed down with love</p>
-                    </div>
-                </div>
-                <div class="memory-card">
-                    <img src="assets/2024-02-21.jpg" alt="Family memory" class="memory-image">
-                    <div class="memory-caption">
-                        <p>Timeless family traditions</p>
-                    </div>
-                </div>
-                <div class="memory-card">
-                    <img src="assets/C010000-R1-66-67.JPG" alt="Family memory" class="memory-image">
-                    <div class="memory-caption">
-                        <p>Home-cooked with heart</p>
-                    </div>
-                </div>
-                <div class="memory-card">
-                    <img src="assets/C011000-R1-03-4.JPG" alt="Family memory" class="memory-image">
-                    <div class="memory-caption">
-                        <p>Celebrating together</p>
-                    </div>
-                </div>
-                <div class="memory-card">
-                    <img src="assets/C011000-R1-48-49.JPG" alt="Family memory" class="memory-image">
-                    <div class="memory-caption">
-                        <p>Food brings us together</p>
-                    </div>
-                </div>
-                <div class="memory-card">
-                    <img src="assets/C140000-R1-34-35.JPG" alt="Family memory" class="memory-image">
-                    <div class="memory-caption">
-                        <p>Kitchen magic</p>
-                    </div>
-                </div>
-                <div class="memory-card">
-                    <img src="assets/C140000-R1-57-58.JPG" alt="Family memory" class="memory-image">
-                    <div class="memory-caption">
-                        <p>Recipes and memories</p>
-                    </div>
-                </div>
-                <div class="memory-card">
-                    <img src="assets/C180000-R1-47-48.jpg" alt="Family memory" class="memory-image">
-                    <div class="memory-caption">
-                        <p>The heart of our home</p>
-                    </div>
-                </div>
-                <div class="memory-card">
-                    <img src="assets/C190000-R1-97-98.jpg" alt="Family memory" class="memory-image">
-                    <div class="memory-caption">
-                        <p>Gathered around the table</p>
-                    </div>
-                </div>
-                <div class="memory-card">
-                    <img src="assets/C230000-R1-115-116.jpg" alt="Family memory" class="memory-image">
-                    <div class="memory-caption">
-                        <p>Made with love</p>
-                    </div>
-                </div>
-                <div class="memory-card">
-                    <img src="assets/C230000-R1-134-135.JPG" alt="Family memory" class="memory-image">
-                    <div class="memory-caption">
-                        <p>Cooking brings joy</p>
-                    </div>
-                </div>
-                <div class="memory-card">
-                    <img src="assets/C300000-R1-71-72.JPG" alt="Family memory" class="memory-image">
-                    <div class="memory-caption">
-                        <p>Family first</p>
-                    </div>
-                </div>
-                <div class="memory-card">
-                    <img src="assets/C300000-R1-72-73.JPG" alt="Family memory" class="memory-image">
-                    <div class="memory-caption">
-                        <p>Treasured times</p>
-                    </div>
-                </div>
-                <div class="memory-card">
-                    <img src="assets/C300000-R1-74-75.JPG" alt="Family memory" class="memory-image">
-                    <div class="memory-caption">
-                        <p>Generations of flavor</p>
-                    </div>
-                </div>
-                <div class="memory-card">
-                    <img src="assets/C300000-R1-75-76.JPG" alt="Family memory" class="memory-image">
-                    <div class="memory-caption">
-                        <p>Together in the kitchen</p>
-                    </div>
-                </div>
-                <div class="memory-card">
-                    <img src="assets/C500001-R1-37-38.JPG" alt="Family memory" class="memory-image">
-                    <div class="memory-caption">
-                        <p>Where memories are made</p>
-                    </div>
-                </div>
-
-            </div>
+        <section class="panel feature" aria-labelledby="memo-h">
+          <h2 id="memo-h">Kitchen Memorandum</h2>
+          <a class="memo-thumb" href="memorandum.html"><img src="scans/memorandum.webp" width="813" height="302" alt="Memorandum from Wilfred Carle, April 8, 1995"></a>
+          <p><a class="btn" href="memorandum.html">Read the memorandum</a></p>
         </section>
-
-        <!-- Search and Filter Section -->
-        <div class="controls" id="recipes">
-            <div class="view-toggle">
-                <button id="categoryViewBtn" class="view-btn active" onclick="toggleViewMode('category')">By Category</button>
-                <button id="indexViewBtn" class="view-btn" onclick="toggleViewMode('index')">A-Z Index</button>
-            </div>
-            <div class="search-box">
-                <input type="text" id="searchInput" placeholder="Search recipes...">
-            </div>
-            <div class="filter-box">
-                <label for="categoryFilter">Filter by Category:</label>
-                <select id="categoryFilter">
-                    <option value="all">All Categories</option>
-                </select>
-            </div>
-        </div>
-
-        <!-- Recipe Grid -->
-        <div id="recipeGrid" class="recipe-grid">
-            <!-- Recipes will be dynamically loaded here -->
-        </div>
-
-        <!-- Recipe Detail Modal -->
-        <div id="recipeModal" class="modal">
-            <div class="modal-content">
-                <button class="close-modal" onclick="closeRecipeModal()" aria-label="Close">&times;</button>
-                
-                <div id="recipeDetail">
-                    <!-- Recipe details will be loaded here -->
-                </div>
-            </div>
-        </div>
-    </main>
-
-    <script src="ingredients.js"></script>
-    <script src="script.js"></script>
+      </div>
+    </div>
+  </main>
+  <footer class="foot">Recipes compiled by Wilfred Carle, April 8, 1995. Original pages preserved as scanned. <a href="original/">Visit the original site</a></footer>
+  </div>
+  <script type="module" src="home.js"></script>
 </body>
 </html>

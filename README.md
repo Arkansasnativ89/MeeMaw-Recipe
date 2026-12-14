@@ -2,6 +2,18 @@
 
 A digital cookbook preserving the treasured recipes of Alma Finken Carle, with recipes passed down from Clara Keller Finken, Caroline Nagel, Lizzie Walters, and family friends.
 
+## Site layout
+
+The site at the root is the rebuilt recipe book. The first version is kept, unchanged, under `original/`.
+
+- `index.html`, `recipes.html`, `recipe.html`, `memories.html`, `memorandum.html` - the pages
+- `data/recipes.json` - generated from `archive/documentation/Alma_Carle_Cookbook.txt` by `node scripts/build-data.mjs`; hand corrections go in `scripts/overrides.mjs`
+- `scans/`, `photos/`, `img/` - web copies built by `node scripts/build-scans.mjs` and `node scripts/build-brand.mjs`; the originals in `MeeMaw Recipe Book Image File/`, `assets/` and `carle-crest.PNG` are never modified
+- `lib/kitchen.js` - batch scaling and gram weights; tests run with `node --test lib/kitchen.test.mjs`
+- `original/` - the first version of the site, served at `/original/`
+
+The sections below describe the original site.
+
 ## About This Collection
 
 These recipes were compiled by Wilfred Carle on April 8, 1995. Many have been modified to use:

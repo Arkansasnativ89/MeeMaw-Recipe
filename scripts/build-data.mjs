@@ -1,4 +1,4 @@
-// Builds v2/data/recipes.json from the 1995 cookbook text.
+// Builds data/recipes.json from the 1995 cookbook text.
 //
 // Three layers per recipe:
 //   scans    - the original page image(s), never altered
@@ -6,17 +6,17 @@
 //   kitchen  - structured ingredients (scalable, with gram weights) and steps,
 //              with diet-era substitutions restored to traditional ingredients
 //
-// Run: node v2/scripts/build-data.mjs [--report]
+// Run: node scripts/build-data.mjs [--report]
 
 import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { OVERRIDES } from './overrides.mjs';
 
-const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '../..');
+const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const SRC = path.join(ROOT, 'archive/documentation/Alma_Carle_Cookbook.txt');
 const SCAN_DIR = path.join(ROOT, 'MeeMaw Recipe Book Image File');
-const OUT = path.join(ROOT, 'v2/data/recipes.json');
+const OUT = path.join(ROOT, 'data/recipes.json');
 const REPORT = process.argv.includes('--report');
 
 const lines = new TextDecoder('windows-1252').decode(fs.readFileSync(SRC)).split(/\r?\n/);
@@ -468,9 +468,9 @@ function scanEntry(n) {
   return { file: n, webp: `scans/${slugify(n.replace(/\.png$/i, ''))}.webp`, w: head.readUInt32BE(16), h: head.readUInt32BE(20) };
 }
 
-// ---------- yields from the current site ----------
+// ---------- yields from the original site ----------
 
-const v1 = JSON.parse(fs.readFileSync(path.join(ROOT, 'recipes.json'), 'utf8'));
+const v1 = JSON.parse(fs.readFileSync(path.join(ROOT, 'original/recipes.json'), 'utf8'));
 const v1Yield = new Map();
 for (const c of v1.categories) for (const r of c.recipes) if (r.servings) v1Yield.set(slugify(r.name), r.servings);
 
