@@ -1,0 +1,40 @@
+/* Structure shared by every page. theme.css supplies colour and type. */
+*, *::before, *::after { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; }
+body { margin: 0; }
+img { max-width: 100%; height: auto; display: block; }
+h1, h2, h3, p, ul, ol, dl, dd, figure { margin: 0; }
+ul, ol { padding: 0; list-style: none; }
+button, input, select { font: inherit; color: inherit; }
+button { cursor: pointer; }
+.r-scan-page { padding: 0; border: 0; background: none; display: block; width: 100%; }
+.r-scan-page img { width: 100%; background: #fff; }
+.ing li { display: grid; grid-template-columns: var(--amt-w, 9.5rem) var(--g-w, 5rem) 1fr; column-gap: 0.75rem; align-items: baseline; }
+.r-ingredients[data-units="us"] .ing li { grid-template-columns: var(--amt-w, 9.5rem) 0 1fr; }
+.r-ingredients[data-units="metric"] .ing li { grid-template-columns: 0 var(--g-w, 5rem) 1fr; }
+.ing .amt, .ing .g { font-variant-numeric: tabular-nums; }
+.ing .g { white-space: nowrap; }
+.r-ingredients[data-units="us"] .ing .g, .r-ingredients[data-units="metric"] .ing .amt:empty { overflow: hidden; }
+.ing .was { display: block; }
+.c-units { display: flex; flex-wrap: wrap; }
+.c-written { display: flex; gap: 0.6rem; align-items: center; }
+dialog#zoom { border: 0; padding: 0; width: min(96vw, 1100px); max-width: none; max-height: 94dvh; overflow: auto; background: #fff; overscroll-behavior: contain; }
+dialog#zoom figure { margin: 0; }
+dialog#zoom::backdrop { background: rgb(0 0 0 / 0.8); }
+dialog#zoom img { width: 100%; max-width: none; }
+dialog#zoom form { position: sticky; top: 0; left: 0; display: flex; justify-content: flex-end; z-index: 1; }
+.zoom-close { margin: 0.5rem; padding: 0.6rem 1.1rem; min-height: 44px; }
+.table-scroll { overflow-x: auto; }
+[hidden] { display: none !important; }
+:focus-visible { outline: 3px solid currentColor; outline-offset: 2px; }
+/* Phones: the amount and its gram weight stack on the left so neither can
+   run into the ingredient name. */
+@media (max-width: 640px) {
+  .ing li, .r-ingredients[data-units="us"] .ing li, .r-ingredients[data-units="metric"] .ing li { grid-template-columns: minmax(0, 7.25rem) minmax(0, 1fr); column-gap: 0.9rem; }
+  .ing .amt { grid-column: 1; grid-row: 1; }
+  .ing .g { grid-column: 1; grid-row: 2; text-align: left !important; white-space: normal; }
+  .ing .amt:empty + .g { grid-row: 1; }
+  .ing .name { grid-column: 2; grid-row: 1 / span 2; }
+  dialog#zoom { width: 100vw; height: 100dvh; max-height: none; margin: 0; }
+}
+@media (prefers-reduced-motion: no-preference) { html, .page-scroll { scroll-behavior: smooth; } }

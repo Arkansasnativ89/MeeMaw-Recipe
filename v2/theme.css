@@ -1,0 +1,234 @@
+/* The Emerald Hearth: the colour scheme and serif of the current site, carried
+   over unchanged. Colours are flat; the crest sits faintly behind every page.
+   Layout of the recipe page lives in recipe.css. */
+
+:root {
+  --heritage-green: #0A4D34;
+  --heritage-green-dark: #083d29;
+  --heritage-green-darker: #062d1f;
+  --dark-green: #063322;
+  --soft-green: #0d6645;
+  --heraldic-gold: #FDC500;
+  --gold-muted: #d4a800;
+  --pure-white: #FFFFFF;
+  --text-white: #F5F5F5;
+  --text-light: #E0E0E0;
+  --line: rgb(253 197 0 / 0.3);
+  --line-soft: rgb(253 197 0 / 0.2);
+  --shadow: 0 4px 15px rgb(0 0 0 / 0.4);
+  --serif: Georgia, 'Palatino Linotype', 'Book Antiqua', serif;
+  --gutter: max(1rem, calc((100vw - 1200px) / 2 + 2rem));
+}
+
+html { background: var(--heritage-green); }
+body { background: var(--heritage-green); color: var(--pure-white); font: 400 1.0625rem/1.7 var(--serif); min-height: 100vh; }
+body::before {
+  content: ''; position: fixed; inset: 0; z-index: -1; pointer-events: none;
+  background: url('img/crest.webp') center / cover no-repeat; filter: blur(8px); opacity: 0.08;
+}
+a { color: var(--heraldic-gold); }
+:focus-visible { outline: 3px solid var(--heraldic-gold); outline-offset: 2px; }
+
+/* ---------- header, search bar, navigation ---------- */
+.skip { position: absolute; left: -999rem; }
+.skip:focus { left: 1rem; top: 1rem; z-index: 20; padding: 0.7rem 1.1rem; background: var(--heraldic-gold); color: var(--heritage-green-darker); border-radius: 8px; }
+.sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+.site { background: var(--dark-green); padding: 0.4rem var(--gutter); display: flex; justify-content: space-between; align-items: center; gap: 0.25rem 1.5rem; flex-wrap: wrap; }
+.site .brand { color: var(--heraldic-gold); text-decoration: none; min-height: 44px; display: inline-flex; align-items: center; gap: 0.6rem; font-size: clamp(1.15rem, 2.5vw, 1.45rem); letter-spacing: 0.5px; }
+.tabs { display: flex; gap: 0.25rem 1.75rem; flex-wrap: wrap; }
+.tabs a { color: var(--text-white); text-decoration: none; min-height: 44px; display: inline-flex; align-items: center; border-bottom: 2px solid transparent; }
+.tabs a:hover { border-bottom-color: var(--line); }
+.tabs a[aria-current] { color: var(--heraldic-gold); border-bottom-color: var(--heraldic-gold); }
+
+/* The search bar stays at the top of every page. */
+.site-search { position: sticky; top: 0; z-index: 5; display: flex; gap: 0.5rem; padding: 0.6rem var(--gutter); background: var(--heritage-green-darker); border-bottom: 2px solid var(--heraldic-gold); box-shadow: 0 4px 12px rgb(0 0 0 / 0.4); }
+.site-search input { flex: 1; min-width: 0; height: 48px; padding: 0 1rem; font: 1rem var(--serif); color: var(--pure-white); background: var(--heritage-green-dark); border: 1px solid var(--line); border-radius: 8px; }
+.site-search input::placeholder { color: #b9c7bf; }
+.site-search input:focus-visible { outline-offset: 0; border-color: var(--heraldic-gold); }
+.site-search button { height: 48px; padding: 0 1.25rem; font: 600 1rem var(--serif); color: var(--heritage-green-darker); background: var(--heraldic-gold); border: 0; border-radius: 8px; }
+
+.masthead { text-align: center; padding: clamp(1.75rem, 5vw, 3.5rem) 1rem clamp(1.25rem, 3vw, 2rem); }
+.site .brand img { height: 36px; width: auto; }
+.masthead-crest { height: clamp(120px, 24vw, 180px); width: auto; margin: 0 auto 0.9rem; }
+.masthead h1 { color: var(--heraldic-gold); font-size: clamp(2rem, 6vw, 3.5rem); font-weight: 400; letter-spacing: 1px; line-height: 1.15; }
+.masthead p { font-size: clamp(0.95rem, 2.5vw, 1.15rem); margin-top: 0.4rem; color: var(--text-white); }
+.masthead .masthead-actions { margin-top: 1.25rem; }
+.home .site .brand { visibility: hidden; }
+.page-title { color: var(--heraldic-gold); font-size: clamp(1.75rem, 5vw, 2.5rem); font-weight: 400; letter-spacing: 0.5px; margin: clamp(1.25rem, 3vw, 2rem) 0 0.5rem; }
+.page-intro { color: var(--text-light); font-size: clamp(1rem, 2.5vw, 1.15rem); max-width: 60ch; margin-bottom: 1.5rem; }
+
+/* ---------- shared pieces ---------- */
+.container { max-width: 1200px; margin: 0 auto; padding: 0 clamp(1rem, 3vw, 2rem); }
+.panel { background: var(--dark-green); border: 2px solid var(--line); border-radius: 8px; box-shadow: 0 4px 20px rgb(0 0 0 / 0.5); padding: clamp(1.5rem, 4vw, 3rem); margin: clamp(1.5rem, 4vw, 3rem) 0; }
+.panel > h2 { color: var(--heraldic-gold); font-size: clamp(1.75rem, 4vw, 2.25rem); font-weight: 500; text-align: center; margin-bottom: 0.75rem; }
+.panel > .intro { text-align: center; color: var(--text-light); font-size: clamp(1rem, 2.5vw, 1.15rem); max-width: 60ch; margin: 0 auto 2rem; }
+.btn { display: inline-block; padding: 0.7rem 1.4rem; background: var(--heritage-green-dark); color: var(--text-white); text-decoration: none; border-radius: 8px; font-weight: 600; border: 2px solid var(--line); font-family: var(--serif); }
+.btn:hover { border-color: var(--heraldic-gold); }
+.btn.primary { background: var(--heraldic-gold); color: var(--heritage-green-darker); border-color: var(--heraldic-gold); }
+.r-actions { display: flex; gap: 0.6rem; flex-wrap: wrap; margin-top: 1.1rem; }
+.r-actions .btn { padding: 0.45rem 1rem; font-size: 0.95rem; font-weight: 400; }
+.tag { display: inline-block; font-size: 0.8rem; line-height: 1.3; padding: 0.25rem 0.6rem; border: 1px solid var(--line); border-radius: 4px; color: var(--heraldic-gold); }
+dialog#zoom { border: 3px solid var(--heraldic-gold); border-radius: 8px; background: var(--pure-white); }
+.zoom-close { background: var(--heritage-green-darker); color: var(--heraldic-gold); border: 1px solid var(--heraldic-gold); border-radius: 4px; font-family: var(--serif); }
+dialog#zoom figcaption { color: #222; padding: 0.6rem 1rem 1rem; text-align: center; }
+
+/* ---------- home ---------- */
+.cat-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 230px), 1fr)); gap: 0.75rem; }
+.cat-link { display: flex; flex-direction: column; justify-content: center; gap: 0.15rem; min-height: 72px; padding: 0.8rem 1rem; background: var(--heritage-green-dark); border: 1px solid var(--line-soft); border-radius: 4px; text-decoration: none; }
+.cat-link:hover { border-color: var(--heraldic-gold); background: var(--dark-green); }
+.cat-name { color: var(--heraldic-gold); font-size: 1.1rem; line-height: 1.3; }
+.cat-count { color: var(--text-light); font-size: 0.88rem; }
+.features { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 340px), 1fr)); gap: 0 1.5rem; }
+.feature { display: flex; flex-direction: column; gap: 1.1rem; align-items: center; padding: clamp(1.25rem, 3vw, 2rem); }
+.feature > h2 { margin: 0; font-size: clamp(1.4rem, 3vw, 1.75rem); }
+.teaser { display: grid; grid-template-columns: repeat(4, 1fr); gap: 0.5rem; width: 100%; }
+.teaser img { width: 100%; aspect-ratio: 1; object-fit: cover; border-radius: 4px; border: 1px solid var(--line-soft); }
+.memo-thumb img { border-radius: 4px; box-shadow: var(--shadow); }
+
+/* ---------- memories and memorandum ---------- */
+.gallery { column-count: 3; column-gap: 1.5rem; }
+.memory-card { break-inside: avoid; display: inline-block; width: 100%; margin: 0 0 1.5rem; background: var(--heritage-green-dark); border: 1px solid var(--line-soft); border-radius: 8px; overflow: hidden; box-shadow: var(--shadow); }
+.memory-card:hover { border-color: var(--heraldic-gold); }
+.memory-card button { display: block; width: 100%; padding: 0; border: 0; background: none; }
+.memory-card img { width: 100%; }
+.memory-card figcaption { padding: 0.8rem 1rem; background: rgb(0 0 0 / 0.2); color: var(--text-light); font-size: 0.95rem; }
+.memo { display: grid; gap: 1.5rem; justify-items: center; margin-top: 1rem; }
+.memo button { padding: 0; border: 0; background: none; max-width: 700px; width: 100%; }
+.memo img { width: 100%; border-radius: 4px; box-shadow: var(--shadow); }
+.memo-text { max-width: 62ch; }
+.memo-text h2 { color: var(--heraldic-gold); font-size: 1.3rem; font-weight: 500; margin: 1.25rem 0 0.4rem; }
+.memo-text p { color: var(--text-white); margin-bottom: 1rem; }
+
+/* ---------- recipes list ---------- */
+.finder { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)) auto; gap: 0.75rem; align-items: end; margin: 0.75rem 0 1rem; }
+.field { display: grid; gap: 0.25rem; font-size: 0.85rem; color: var(--text-light); }
+.field select { height: 48px; padding: 0 0.75rem; font: 1rem var(--serif); color: var(--text-white); background: var(--heritage-green-dark); border: 1px solid var(--line); border-radius: 4px; min-width: 0; width: 100%; }
+.view-toggle { display: flex; gap: 0.5rem; }
+.view-btn { height: 48px; padding: 0 1.25rem; border: 1px solid var(--line); border-radius: 4px; background: var(--heritage-green-dark); color: var(--text-white); font-family: var(--serif); font-size: 0.95rem; }
+.view-btn[aria-pressed="true"] { background: var(--heraldic-gold); color: var(--heritage-green-darker); border-color: var(--heraldic-gold); font-weight: 600; }
+.finder-count { color: var(--text-light); font-size: 0.95rem; margin-bottom: 1rem; }
+.category-header { display: flex; justify-content: space-between; align-items: baseline; gap: 0.5rem; flex-wrap: wrap; padding-bottom: 0.6rem; border-bottom: 2px solid var(--heraldic-gold); margin: 2rem 0 1rem; scroll-margin-top: 5.5rem; }
+.category-header h2 { color: var(--heraldic-gold); font-size: clamp(1.25rem, 3vw, 1.5rem); font-weight: 500; }
+.category-header span { color: var(--text-light); font-size: 0.9rem; }
+.recipe-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 260px), 1fr)); gap: 1rem; }
+.recipe-card { display: flex; flex-direction: column; gap: 0.45rem; min-height: 130px; padding: 1.1rem 1.25rem; background: var(--heritage-green-dark); border: 1px solid var(--line-soft); border-radius: 4px; box-shadow: 0 2px 8px rgb(0 0 0 / 0.3); text-decoration: none; color: var(--text-light); }
+.recipe-card:hover { border-color: var(--heraldic-gold); background: var(--dark-green); }
+.recipe-card h3 { color: var(--heraldic-gold); font-size: clamp(1.1rem, 3vw, 1.3rem); font-weight: 500; line-height: 1.35; }
+.recipe-card .cat { font-size: 0.78rem; letter-spacing: 0.08em; text-transform: uppercase; }
+.recipe-card .reason { color: var(--pure-white); font-size: 0.95rem; }
+.recipe-card .makes { font-size: 0.92rem; margin-top: auto; }
+.recipe-card .tags { display: flex; gap: 0.4rem; flex-wrap: wrap; }
+.empty { padding: 1.5rem 0; color: var(--text-light); display: grid; gap: 1rem; justify-items: start; }
+.foot { text-align: center; color: var(--text-light); font-size: 0.92rem; padding: 3rem 1rem; }
+
+/* ---------- recipe page ---------- */
+.recipe { padding: clamp(1rem, 3vw, 2rem); max-width: 1400px; margin: 0 auto; }
+.r-back { margin-bottom: 0.75rem; }
+.r-back a { display: inline-flex; align-items: center; min-height: 44px; text-decoration: none; }
+.r-back a:hover { text-decoration: underline; }
+.r-kicker { display: flex; gap: 0.75rem; align-items: center; flex-wrap: wrap; font-size: 0.82rem; letter-spacing: 0.08em; text-transform: uppercase; color: var(--text-light); }
+.r-kicker .heritage { border: 1px solid var(--line); border-radius: 4px; color: var(--heraldic-gold); line-height: 1.3; padding: 0.25rem 0.6rem; }
+.r-title { color: var(--heraldic-gold); font-size: clamp(2rem, 5vw, 3.1rem); font-weight: 400; letter-spacing: 0.5px; line-height: 1.15; margin: 0.5rem 0 0.75rem; text-wrap: balance; }
+.r-note { color: var(--text-light); font-size: 1.1rem; max-width: 62ch; }
+.r-meta { display: flex; flex-wrap: wrap; gap: 0.5rem 2.25rem; margin-top: 1.1rem; }
+.r-meta dt { font-size: 0.78rem; letter-spacing: 0.08em; text-transform: uppercase; color: var(--heraldic-gold); }
+.r-meta dd { color: var(--text-white); }
+
+.r-scan-page { border: 1px solid var(--line); border-radius: 4px; overflow: hidden; box-shadow: var(--shadow); margin-bottom: 1rem; }
+.r-scan-page:hover { border-color: var(--heraldic-gold); }
+.r-scan figcaption { color: var(--text-light); font-size: 0.9rem; }
+
+.r-controls { background: var(--dark-green); border: 2px solid var(--line); border-radius: 8px; padding: 1rem 1.25rem; display: grid; gap: 0.9rem; }
+.c-batch { display: grid; grid-template-columns: 1fr auto; align-items: center; gap: 0.25rem 1rem; }
+.c-batch label { font-weight: 600; }
+#batch-out { color: var(--heraldic-gold); font-size: 2.2rem; line-height: 1; min-width: 4rem; text-align: right; }
+.c-stepper { grid-column: 1 / -1; display: grid; grid-template-columns: 44px 1fr 44px; align-items: center; gap: 0.75rem; }
+.c-stepper button { width: 44px; height: 44px; border: 1px solid var(--line); border-radius: 4px; background: var(--heritage-green-dark); color: var(--heraldic-gold); font-size: 1.5rem; line-height: 1; font-family: var(--serif); }
+.c-stepper button:hover:not(:disabled) { border-color: var(--heraldic-gold); }
+.c-stepper button:disabled { color: #7d9287; cursor: default; }
+#batch { accent-color: var(--heraldic-gold); width: 100%; height: 44px; margin: 0; }
+.c-ticks { grid-column: 1 / -1; display: flex; justify-content: space-between; margin: 0 calc(44px + 0.75rem + 2px); color: var(--text-light); font-size: 0.8rem; font-variant-numeric: tabular-nums; }
+.c-ticks span { width: 1.6rem; text-align: center; margin: 0 -0.8rem; }
+.c-units { gap: 0.5rem; }
+.c-units button { min-height: 44px; padding: 0.45rem 1rem; border: 1px solid var(--line); border-radius: 4px; background: var(--heritage-green-dark); color: var(--text-white); font-family: var(--serif); font-size: 0.95rem; }
+.c-units button[aria-pressed="true"] { background: var(--heraldic-gold); color: var(--heritage-green-darker); border-color: var(--heraldic-gold); font-weight: 600; }
+.c-written { min-height: 44px; cursor: pointer; }
+.c-written input { accent-color: var(--heraldic-gold); width: 1.4rem; height: 1.4rem; flex: none; }
+.c-written.none { color: var(--text-light); font-size: 0.95rem; }
+
+.recipe h2 { color: var(--heraldic-gold); font-size: clamp(1.4rem, 3vw, 1.75rem); font-weight: 500; padding-bottom: 0.4rem; border-bottom: 2px solid var(--heraldic-gold); margin-bottom: 0.5rem; }
+.recipe h3 { color: var(--heraldic-gold); font-size: 1.05rem; font-weight: 600; margin: 1.25rem 0 0.2rem; }
+.ing li { padding: 0.5rem 0; border-bottom: 1px solid var(--line-soft); --amt-w: 8.75rem; --g-w: 4.75rem; }
+.ing .amt { font-weight: 700; color: var(--pure-white); }
+.ing .g { color: var(--heraldic-gold); text-align: right; }
+.ing .name { color: var(--text-white); }
+.ing .was { color: var(--heraldic-gold); font-size: 0.86rem; }
+.ing li.restored .name::before { content: '◆'; color: var(--heraldic-gold); font-size: 0.7em; margin-right: 0.45rem; vertical-align: 0.15em; }
+.r-steps ol { counter-reset: step; }
+.r-steps li { counter-increment: step; display: grid; grid-template-columns: 2.75rem 1fr; padding: 0.75rem 0; border-bottom: 1px solid var(--line-soft); color: var(--text-white); }
+.r-steps li::before { content: counter(step); color: var(--heraldic-gold); font-size: 1.7rem; line-height: 1.15; }
+.scale-note { color: var(--heraldic-gold); font-size: 0.95rem; margin: 0.4rem 0; }
+
+.r-swaps-lede { color: var(--text-light); font-size: 0.95rem; margin-bottom: 0.6rem; }
+.r-swaps li { background: var(--heritage-green-dark); border: 1px solid var(--line-soft); border-radius: 4px; padding: 0.7rem 0.9rem; margin-bottom: 0.6rem; font-size: 0.95rem; }
+.r-swaps .from { display: block; color: var(--text-light); text-decoration: line-through; text-decoration-color: var(--gold-muted); }
+.r-swaps .why { display: block; color: var(--pure-white); font-weight: 600; }
+.r-original summary { color: var(--heraldic-gold); cursor: pointer; font-size: 1.1rem; padding: 0.6rem 0; min-height: 44px; }
+.r-loading, .r-message { grid-column: 1 / -1; text-align: center; padding: 3rem 1rem; color: var(--text-light); }
+.r-message p { margin: 0.75rem auto; max-width: 46ch; }
+.r-original div { margin-top: 1rem; color: var(--text-light); background: var(--dark-green); border: 1px solid var(--line-soft); border-radius: 8px; padding: 1.25rem 1.5rem; }
+.r-original p, .r-original ul, .r-original table { margin-bottom: 0.8rem; }
+.r-original th, .r-original td { text-align: left; padding: 0.15rem 0.9rem 0.15rem 0; font-weight: 400; }
+.r-original thead th { color: var(--heraldic-gold); }
+
+@media (max-width: 1024px) { .gallery { column-count: 2; } }
+
+/* Phones: search stays on top, the four sections become a tab bar at the
+   bottom, and lists tighten into compact rows. */
+/* The tab bar is a row of the layout, not position: fixed. Phone browsers
+   slide their own toolbars in and out as the page scrolls, which shifts fixed
+   and sticky elements and lets the page show beneath them. Here the page
+   itself never scrolls (only .page-scroll does), so the browser toolbars stay
+   put and the bar cannot come away from the bottom edge. */
+@media screen and (max-width: 720px) {
+  html, body { height: 100%; overflow: hidden; overscroll-behavior: none; }
+  body { height: 100vh; height: 100dvh; min-height: 0; display: grid; grid-template-columns: minmax(0, 1fr); grid-template-rows: auto minmax(0, 1fr) auto; }
+  .site { display: contents; }
+  /* The book's name would take a permanent row here; the Home tab does its job. */
+  .site .brand { display: none; }
+  .site-search { grid-row: 1; position: static; }
+  .page-scroll { grid-row: 2; overflow-y: auto; overscroll-behavior-y: contain; -webkit-overflow-scrolling: touch; }
+  .tabs { grid-row: 3; display: grid; grid-template-columns: 0.85fr 1fr 1.05fr 1.35fr; gap: 0; background: var(--dark-green); border-top: 2px solid var(--heraldic-gold); padding-bottom: env(safe-area-inset-bottom, 0px); }
+  .tabs a { justify-content: center; min-height: 56px; font-size: 0.84rem; border-bottom: 0; }
+  .tabs a[aria-current] { background: var(--heraldic-gold); color: var(--heritage-green-darker); font-weight: 600; }
+  .site-search { padding: 0.5rem 0.75rem; }
+  .site-search input { padding: 0 0.75rem; }
+  .site-search button { padding: 0 0.8rem; }
+  .finder { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .view-toggle { grid-column: 1 / -1; }
+  .view-btn { flex: 1; }
+  .recipe-grid { gap: 0.5rem; }
+  .recipe-card { min-height: 0; padding: 0.8rem 1rem; gap: 0.3rem; }
+  .cat-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0.5rem; }
+  .cat-link { padding: 0.7rem 0.8rem; }
+  .cat-name { font-size: 1rem; }
+  /* Two columns on phones keeps 22 photos to a reasonable scroll. */
+  .gallery { column-count: 2; column-gap: 0.75rem; }
+  .memory-card { margin-bottom: 0.75rem; }
+  .memory-card figcaption { padding: 0.5rem 0.6rem; font-size: 0.82rem; line-height: 1.35; }
+  .panel { padding-inline: 0.9rem; }
+}
+@media print {
+  body { background: #fff; color: #000; font-size: 11.5pt; line-height: 1.45; }
+  body::before, .site, .site-search, .skip, .foot, .r-back, .r-controls, .r-actions, .r-original, .r-scan figcaption, dialog { display: none !important; }
+  .recipe { display: flex !important; flex-direction: column; gap: 1rem; max-width: none; margin: 0; padding: 0; border: 0 !important; border-radius: 0; box-shadow: none; background: none !important; }
+  .recipe * { color: #000 !important; border-color: #999 !important; background: none !important; box-shadow: none !important; }
+  .r-title { font-size: 22pt; }
+  .r-kitchen { display: block !important; }
+  .r-steps { margin-top: 1rem; }
+  .ing li, .r-steps li, .r-swaps li { break-inside: avoid; padding: 0.25rem 0; }
+  .r-swaps li { border: 0; border-bottom: 1px solid #999 !important; border-radius: 0; margin: 0; }
+  .r-scan { display: none; order: 9; break-before: page; }
+  body[data-print-scan] .r-scan { display: block; }
+  .r-scan-page { border: 0 !important; }
+}
