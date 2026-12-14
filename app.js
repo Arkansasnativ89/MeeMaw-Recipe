@@ -3,6 +3,7 @@ import { line, scaleYield, BATCHES, batchLabel } from './lib/kitchen.js';
 import { h, load, enlarge } from './site.js';
 
 const params = new URLSearchParams(location.search);
+const SITE = 'https://meemawcarle.com';
 const state = { mult: 1, units: 'both', asWritten: false };
 const root = document.getElementById('main');
 
@@ -144,8 +145,20 @@ function original() {
   return h('details', { class: 'r-original' }, h('summary', {}, 'Read the 1995 text as typed'), h('div', {}, body));
 }
 
+// Tells search engines which address is the real one for this recipe.
+function setCanonical() {
+  let link = document.querySelector('link[rel="canonical"]');
+  if (!link) {
+    link = document.createElement('link');
+    link.rel = 'canonical';
+    document.head.append(link);
+  }
+  link.href = `${SITE}/recipe.html?slug=${encodeURIComponent(recipe.slug)}`;
+}
+
 function render() {
   document.title = `${recipe.title} · MeeMaw Carle's Recipe Book`;
+  setCanonical();
   root.replaceChildren(head(), scan(), h('section', { class: 'r-kitchen' }, controls() || '', ingredients(), steps()), swaps() || '', original());
   syncStepper();
 }

@@ -1,4 +1,4 @@
-// Builds data/recipes.json from the 1995 cookbook text.
+// Builds data/recipes.json and sitemap.xml from the 1995 cookbook text.
 //
 // Three layers per recipe:
 //   scans    - the original page image(s), never altered
@@ -576,6 +576,14 @@ fs.writeFileSync(OUT, JSON.stringify({
   recipes,
   pages: extras,
 }, null, 1));
+
+// ---------- sitemap ----------
+const SITE = 'https://meemawcarle.com';
+const urls = ['/', '/recipes.html', '/memories.html', '/memorandum.html',
+  ...recipes.map((r) => `/recipe.html?slug=${encodeURIComponent(r.slug)}`)];
+fs.writeFileSync(path.join(ROOT, 'sitemap.xml'),
+  `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${
+    urls.map((u) => `  <url><loc>${SITE}${u.replace(/&/g, '&amp;')}</loc></url>`).join('\n')}\n</urlset>\n`);
 
 const unusedScans = scanFiles.filter((f) => !scanUsed.has(f));
 console.log(`${recipes.length} recipes, ${report.lines} ingredient lines, ${report.grams} with gram weights, ${report.swaps} restored lines`);
